@@ -1187,11 +1187,11 @@ def import_tracks_from_apple_playlist(playlist_id):
     # TODO: implement refresh token for AppleMusic
     token = apple_service.get_user(user["id"])
 
-    if not token["refresh_token"]:
-        raise APIBadRequest("Not authorized to Apple Music. Please link your account first.")
-
     if not token:
         raise APIBadRequest(f"Service Apple Music is not linked. Please link your Apple Music account first.")
+
+    if not token["refresh_token"]:
+        raise APIBadRequest("Not authorized to Apple Music. Please link your account first.")
 
     try:
         playlist = import_from_apple_music(token["access_token"], token["refresh_token"], user["auth_token"], playlist_id)
